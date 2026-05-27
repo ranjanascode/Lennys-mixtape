@@ -181,18 +181,20 @@ router.post("/mixtape", async (req, res) => {
   try {
     const routed = await routeEpisodes(client, profile, mood, index);
 
-    const episodes = routed.map((r) => {
-      const transcript = loadTranscript(r.filename);
-      const meta = index.podcasts.find((p) => p.filename === r.filename) ?? {
-        title: r.filename,
-        filename: r.filename,
-        word_count: 0,
-        date: "",
-        description: "",
-        guest: "Unknown",
-      };
-      return { filename: r.filename, reason: r.reason, transcript, meta };
-    });
+    const allowedFilenames = new Set(index.podcasts.map((p) => p.filename));
+
+    const episodes = routed
+      .filter((r) => allowedFilenames.has(r.filename))
+      .map((r) => {
+        const transcript = loadTranscript(r.filename);
+        const meta = index.podcasts.find((p) => p.filename === r.filename)!;
+        return { filename: r.filename, reason: r.reason, transcript, meta };
+      });
+
+    if (episodes.length === 0) {
+      res.status(500).json({ error: "No valid episodes were selected." });
+      return;
+    }
 
     const tracks = await curateQuotes(client, profile, mood, episodes);
 

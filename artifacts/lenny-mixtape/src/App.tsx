@@ -6,10 +6,31 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useGenerateMixtape } from "@workspace/api-client-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, PlayCircle, RefreshCcw, Disc3 } from "lucide-react";
-import type { MixtapeTrack } from "@workspace/api-client-react/src/generated/api.schemas";
+import { PlayCircle, RefreshCcw, Disc3 } from "lucide-react";
+import type { MixtapeTrack } from "@workspace/api-client-react";
 
 const queryClient = new QueryClient();
+
+function CassetteWinding() {
+  return (
+    <span className="inline-flex items-center gap-[3px]">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <motion.span
+          key={i}
+          className="block w-[3px] rounded-full bg-current"
+          animate={{ scaleY: [0.3, 1, 0.3] }}
+          transition={{
+            duration: 0.9,
+            repeat: Infinity,
+            delay: i * 0.12,
+            ease: "easeInOut",
+          }}
+          style={{ height: "18px", originY: "center" }}
+        />
+      ))}
+    </span>
+  );
+}
 
 function MixtapeApp() {
   const [profile, setProfile] = useState("");
@@ -114,7 +135,7 @@ function MixtapeApp() {
                   <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/0 via-white/20 to-primary/0 -translate-x-full group-hover:animate-[shimmer_2s_infinite]" />
                   {generateMixtape.isPending ? (
                     <span className="flex items-center gap-3 font-handwriting tracking-wide text-2xl">
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <CassetteWinding />
                       Finding your tracks...
                     </span>
                   ) : (
