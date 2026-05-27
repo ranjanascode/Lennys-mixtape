@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: mixtape
+    description: Mixtape generation operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,39 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /mixtape:
+    post:
+      operationId: generateMixtape
+      tags: [mixtape]
+      summary: Generate a personalized podcast quote mixtape
+      description: >
+        Takes a user profile and mood, runs two sequential Claude calls to select
+        relevant episodes and curate quotes, returns 5 tracks.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixtapeRequest"
+      responses:
+        "200":
+          description: Generated mixtape
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixtapeResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +68,60 @@ components:
           type: string
       required:
         - status
-
+    MixtapeRequest:
+      type: object
+      properties:
+        profile:
+          type: string
+          description: User's profile (e.g. "PMM, mom, job hunting")
+        mood:
+          type: string
+          description: User's current mood (e.g. "spiraling, need hope")
+      required:
+        - profile
+        - mood
+    MixtapeTrack:
+      type: object
+      properties:
+        track_number:
+          type: integer
+        guest_name:
+          type: string
+        episode_title:
+          type: string
+        quote:
+          type: string
+          description: Exact words from the transcript, 1-3 sentences
+        timestamp:
+          type: string
+          description: Timestamp from the speaker line (HH:MM:SS format)
+        youtube_url:
+          type: string
+          description: YouTube URL from the episode frontmatter
+        liner_note:
+          type: string
+          description: One warm sentence explaining why this quote is on this person's mix
+      required:
+        - track_number
+        - guest_name
+        - episode_title
+        - quote
+        - timestamp
+        - youtube_url
+        - liner_note
+    MixtapeResponse:
+      type: object
+      properties:
+        tracks:
+          type: array
+          items:
+            $ref: "#/components/schemas/MixtapeTrack"
+      required:
+        - tracks
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

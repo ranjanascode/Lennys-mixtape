@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-handwriting: var(--app-font-handwriting);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: 24 10% 8%;
+  --foreground: 40 30% 90%;
+  
+  --card: 24 10% 12%; 
+  --card-foreground: 40 30% 90%;
+  --card-border: 24 10% 16%;
+  
+  --popover: 24 10% 10%;
+  --popover-foreground: 40 30% 90%;
+  --popover-border: 24 10% 16%;
+  
+  --border: 24 10% 20%;
+  
+  --primary: 28 90% 55%; 
+  --primary-foreground: 24 10% 10%;
+  
+  --secondary: 24 10% 16%;
+  --secondary-foreground: 40 30% 90%;
+  
+  --muted: 24 10% 16%;
+  --muted-foreground: 40 20% 60%;
+  
+  --accent: 28 90% 55%;
+  --accent-foreground: 24 10% 10%;
+  
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 40 30% 90%;
+  
+  --input: 24 10% 20%;
+  --ring: 28 90% 55%;
+  
+  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
+  --app-font-serif: 'Instrument Serif', serif;
+  --app-font-handwriting: 'Caveat', cursive;
+  
+  --radius: 0.5rem;
+
+  --sidebar: 24 10% 12%;
+  --sidebar-foreground: 40 30% 90%;
+  --sidebar-border: 24 10% 16%;
+  --sidebar-primary: 28 90% 55%;
+  --sidebar-primary-foreground: 24 10% 10%;
+  --sidebar-accent: 24 10% 16%;
+  --sidebar-accent-foreground: 40 30% 90%;
+  --sidebar-ring: 28 90% 55%;
+
+  --shadow-sm: 0px 1px 2px rgba(0,0,0,0.5);
+  --shadow: 0px 4px 6px rgba(0,0,0,0.5);
+  --shadow-md: 0px 8px 12px rgba(0,0,0,0.5);
+}
+
+.dark {
+  /* It is always dark */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Texture overlay for the entire app */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+}
