@@ -1,0 +1,22 @@
+Build a web app called "Lenny Mixtape" that generates personalized podcast quote mixtapes from Lenny's Newsletter podcast archive.
+Stack: Python (Flask), simple HTML/CSS/JS frontend, Anthropic Claude API for the AI logic.
+Setup steps:
+
+Clone this repo into the project: https://github.com/LennysNewsletter/lennys-newsletterpodcastdata.git — it has index.json (a catalog of 50 podcast episodes with title, guest, description, date, post_url, filename) and a podcasts/ folder with 50 transcript markdown files. Each transcript has YAML frontmatter (including youtube_url) and a body formatted as **Speaker Name** (HH:MM:SS): text.
+Use ANTHROPIC_API_KEY from Replit Secrets (I'll add it). Use the model claude-sonnet-4-5.
+
+How it works:
+
+One page. Two text inputs: "Your profile" (e.g. "PMM, mom, job hunting") and "Your mood right now" (e.g. "spiraling, need hope"). One button: "Make my mix."
+On click, the backend runs two Claude calls in sequence:
+
+Step 1 (Routing): Send the user inputs + the full index.json to Claude. Prompt it to return JSON with the 5 episode filenames most relevant to this person's profile and mood, plus a one-sentence reason for each.
+Step 2 (Curation): Load those 5 transcript files. Send them + the user inputs to Claude. Prompt it to return JSON with 5 "tracks" — each with: track_number, guest_name, episode_title, quote (exact words from the transcript, 1-3 sentences), timestamp (from the markdown speaker line), youtube_url (from frontmatter), liner_note (one warm sentence explaining why this quote is on this person's mix).
+
+
+Display the results as a Spotify-style mixtape: track numbers, big quote text, attribution, timestamp, clickable YouTube link, handwritten-feeling liner notes. Mobile-friendly. Loading state should feel like the mix is being made.
+
+Hard constraints:
+
+No login, no database, no chat, no history. One input → one output. Fresh mix every time.
+Make it look like a real mixtape or a Spotify playlist — warm, personal, hand-curated feeling. NOT a corporate dashboard.
