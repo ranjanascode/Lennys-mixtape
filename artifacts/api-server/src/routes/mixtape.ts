@@ -2,8 +2,10 @@ import { Router } from "express";
 import Anthropic from "@anthropic-ai/sdk";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 
-const PODCAST_DATA_DIR = path.resolve(process.cwd(), "../../podcast-data");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PODCAST_DATA_DIR = path.resolve(__dirname, "../../../podcast-data");
 const INDEX_PATH = path.join(PODCAST_DATA_DIR, "index.json");
 
 const router = Router();
