@@ -32,6 +32,78 @@ function CassetteWinding() {
   );
 }
 
+function ReelCircles() {
+  return (
+    <span className="inline-flex items-center gap-1.5 mr-3">
+      {[0, 1].map((i) => (
+        <span
+          key={i}
+          className="w-4 h-4 rounded-full border-2 border-primary/50 inline-flex items-center justify-center"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function TrackCard({ track, index }: { track: MixtapeTrack; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.15 + 0.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col gap-4 py-8"
+    >
+      <div className="absolute -left-12 sm:-left-16 top-2 font-mono text-xs sm:text-sm text-primary/40 font-bold hidden sm:block">
+        {String(track.track_number).padStart(2, "0")}
+      </div>
+
+      <blockquote className="font-serif text-2xl sm:text-3xl text-foreground leading-snug">
+        "{track.quote}"
+      </blockquote>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        <span className="font-semibold text-foreground/80">{track.guest_name}</span>
+        <span className="w-1 h-1 rounded-full bg-white/20" />
+        <span className="italic">{track.episode_title}</span>
+        <span className="w-1 h-1 rounded-full bg-white/20" />
+        <span className="font-mono text-primary/60 bg-primary/10 px-2 py-0.5 rounded text-xs border border-primary/20">
+          {track.timestamp}
+        </span>
+      </div>
+
+      <div className="font-handwriting text-xl sm:text-2xl text-foreground/70 -rotate-1 opacity-80">
+        {track.liner_note}
+      </div>
+
+      <a
+        href={track.post_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary-foreground hover:bg-primary px-3 py-1.5 rounded-full border border-primary/30 transition-colors w-fit"
+      >
+        <PlayCircle className="w-4 h-4" />
+        Listen to the episode
+      </a>
+    </motion.div>
+  );
+}
+
+function SideHeader({ label, delay }: { label: string; delay: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay }}
+      className="flex items-center mb-2 pb-4 border-b border-white/10"
+    >
+      <ReelCircles />
+      <h2 className="font-serif text-3xl text-primary">{label}</h2>
+    </motion.div>
+  );
+}
+
 function MixtapeApp() {
   const [profile, setProfile] = useState("");
   const [mood, setMood] = useState("");
@@ -59,15 +131,16 @@ function MixtapeApp() {
     generateMixtape.reset();
   };
 
+  const sideA = mixTracks?.slice(0, 3) ?? [];
+  const sideB = mixTracks?.slice(3, 5) ?? [];
+
   return (
     <div className="min-h-[100dvh] w-full flex flex-col items-center py-12 px-6 sm:px-12 relative overflow-hidden selection:bg-primary selection:text-primary-foreground">
-      {/* Background glow effects */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-amber-900/20 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="w-full max-w-2xl relative z-10 flex flex-col items-center">
-        {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16 mt-8"
@@ -86,7 +159,7 @@ function MixtapeApp() {
 
         <AnimatePresence mode="wait">
           {!mixTracks && !generateMixtape.isSuccess ? (
-            <motion.div 
+            <motion.div
               key="input-section"
               initial={{ opacity: 0, filter: "blur(10px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
@@ -97,8 +170,8 @@ function MixtapeApp() {
                 <label className="text-sm font-medium text-foreground/80 uppercase tracking-wider">
                   Who are you right now?
                 </label>
-                <Textarea 
-                  placeholder="e.g. PMM, mom, job hunting..." 
+                <Textarea
+                  placeholder="e.g. PMM, mom, job hunting..."
                   className="resize-none bg-background/50 border-white/10 text-lg h-24 focus-visible:ring-primary focus-visible:border-primary transition-all placeholder:text-muted-foreground/50"
                   value={profile}
                   onChange={(e) => setProfile(e.target.value)}
@@ -110,8 +183,8 @@ function MixtapeApp() {
                 <label className="text-sm font-medium text-foreground/80 uppercase tracking-wider">
                   What's the mood?
                 </label>
-                <Textarea 
-                  placeholder="e.g. spiraling, need hope..." 
+                <Textarea
+                  placeholder="e.g. spiraling, need hope..."
                   className="resize-none bg-background/50 border-white/10 text-lg h-24 focus-visible:ring-primary focus-visible:border-primary transition-all placeholder:text-muted-foreground/50"
                   value={mood}
                   onChange={(e) => setMood(e.target.value)}
@@ -126,8 +199,8 @@ function MixtapeApp() {
                   </div>
                 )}
 
-                <Button 
-                  size="lg" 
+                <Button
+                  size="lg"
                   className="w-full sm:w-auto px-12 h-14 text-lg font-semibold rounded-full group overflow-hidden relative shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
                   onClick={handleGenerate}
                   disabled={generateMixtape.isPending || !profile.trim() || !mood.trim()}
@@ -139,87 +212,70 @@ function MixtapeApp() {
                       Finding your tracks...
                     </span>
                   ) : (
-                    <span className="flex items-center gap-2">
-                      Make my mix
-                    </span>
+                    <span className="flex items-center gap-2">Make my mix</span>
                   )}
                 </Button>
               </div>
             </motion.div>
           ) : (
-            <motion.div 
+            <motion.div
               key="results-section"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               className="w-full flex flex-col"
             >
-              <div className="flex items-center justify-between mb-10 pb-4 border-b border-white/10">
-                <h2 className="font-serif text-3xl text-primary">Side A</h2>
-                <Button variant="ghost" size="sm" onClick={handleReset} className="text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-full">
+              <div className="flex items-center justify-end mb-8">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleReset}
+                  className="text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-full"
+                >
                   <RefreshCcw className="w-4 h-4 mr-2" />
                   Make another
                 </Button>
               </div>
 
-              <div className="space-y-12">
-                {mixTracks?.map((track, i) => (
-                  <motion.div 
-                    key={i}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.15 + 0.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative"
-                  >
-                    {/* Track Number */}
-                    <div className="absolute -left-12 sm:-left-16 top-2 font-mono text-xs sm:text-sm text-primary/40 font-bold hidden sm:block">
-                      {String(track.track_number).padStart(2, '0')}
-                    </div>
-
-                    <div className="flex flex-col gap-4">
-                      {/* Quote */}
-                      <blockquote className="font-serif text-2xl sm:text-3xl text-foreground leading-snug">
-                        "{track.quote}"
-                      </blockquote>
-                      
-                      {/* Metadata */}
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                        <span className="font-semibold text-foreground/80">{track.guest_name}</span>
-                        <span className="w-1 h-1 rounded-full bg-white/20"></span>
-                        <span className="italic">{track.episode_title}</span>
-                        <span className="w-1 h-1 rounded-full bg-white/20"></span>
-                        <span className="font-mono text-primary/60 bg-primary/10 px-2 py-0.5 rounded text-xs border border-primary/20">
-                          {track.timestamp}
-                        </span>
-                      </div>
-
-                      {/* YouTube Link & Liner Note */}
-                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-2">
-                        <a 
-                          href={track.youtube_url} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary-foreground hover:bg-primary px-3 py-1.5 rounded-full border border-primary/30 transition-colors w-fit"
-                        >
-                          <PlayCircle className="w-4 h-4" />
-                          Listen on YouTube
-                        </a>
-
-                        <div className="font-handwriting text-xl sm:text-2xl text-foreground/70 sm:max-w-[50%] sm:text-right -rotate-2 sm:rotate-2 opacity-80 group-hover:opacity-100 transition-opacity">
-                          {track.liner_note}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
+              {/* Side A */}
+              <SideHeader label="Side A" delay={0.1} />
+              <div className="relative flex flex-col">
+                {sideA.map((track, i) => (
+                  <div key={track.track_number} className="relative">
+                    <TrackCard track={track} index={i} />
+                    {i < sideA.length - 1 && (
+                      <div className="border-t border-white/8" />
+                    )}
+                  </div>
                 ))}
               </div>
 
-              <motion.div 
+              {/* Side B */}
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
-                className="mt-20 pt-8 border-t border-white/10 text-center flex flex-col items-center gap-4"
+                transition={{ delay: 0.8 }}
+                className="mt-12"
               >
-                <div className="font-serif text-2xl text-primary/60 italic">End of Side A</div>
+                <SideHeader label="Side B" delay={0.9} />
+                <div className="relative flex flex-col">
+                  {sideB.map((track, i) => (
+                    <div key={track.track_number} className="relative">
+                      <TrackCard track={track} index={i + 3} />
+                      {i < sideB.length - 1 && (
+                        <div className="border-t border-white/8" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.8 }}
+                className="mt-16 pt-8 border-t border-white/10 text-center"
+              >
+                <div className="font-serif text-2xl text-primary/60 italic">End of tape</div>
               </motion.div>
             </motion.div>
           )}

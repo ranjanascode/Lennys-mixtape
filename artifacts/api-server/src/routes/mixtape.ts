@@ -96,7 +96,7 @@ interface MixtapeTrack {
   episode_title: string;
   quote: string;
   timestamp: string;
-  youtube_url: string;
+  post_url: string;
   liner_note: string;
 }
 
@@ -109,7 +109,7 @@ async function curateQuotes(
   const transcriptBlock = episodes
     .map(
       (ep, i) =>
-        `=== EPISODE ${i + 1}: ${ep.meta.title} (guest: ${ep.meta.guest}) ===\nFilename: ${ep.filename}\nReason selected: ${ep.reason}\n\n${ep.transcript}`,
+        `=== EPISODE ${i + 1}: ${ep.meta.title} (guest: ${ep.meta.guest}) ===\nTrack number: ${i + 1}\nReason selected: ${ep.reason}\n\n${ep.transcript}`,
     )
     .join("\n\n");
 
@@ -118,19 +118,18 @@ async function curateQuotes(
 User profile: ${profile}
 User's current mood: ${mood}
 
-Here are 5 podcast transcripts. Each transcript has YAML frontmatter with a youtube_url field, and speaker lines formatted as **Speaker Name** (HH:MM:SS): text.
+Here are 5 podcast transcripts. Speaker lines are formatted as **Speaker Name** (HH:MM:SS): text.
 
 Your job: find the single most resonant quote from each episode for this specific person. A quote should feel like it was said just for them — the kind of thing that makes you stop and screenshot it.
 
 ${transcriptBlock}
 
 Return a JSON array of exactly 5 track objects. Each must have:
-- "track_number": integer 1-5
+- "track_number": the integer track number shown in the episode header (1-5)
 - "guest_name": the speaker's name (not Lenny)
 - "episode_title": the full episode title
 - "quote": exact verbatim words from the transcript, 1-3 sentences, from a non-Lenny speaker
 - "timestamp": the exact timestamp from the speaker line in format HH:MM:SS
-- "youtube_url": the youtube_url from that episode's frontmatter (look for it in the --- YAML block at the top of each transcript)
 - "liner_note": one warm sentence explaining why this quote is on this person's mix — written as if whispering to a friend
 
 Return ONLY the JSON array, no other text, no markdown code blocks.`;
@@ -193,7 +192,13 @@ router.post("/mixtape", async (req, res) => {
       return;
     }
 
-    const tracks = await curateQuotes(client, profile, mood, episodes);
+    const rawTracks = await curateQuotes(client, profile, mood, episodes);
+
+    const tracks = rawTracks.map((track) => {
+      const episodeIndex = track.track_number - 1;
+      const ep = episodes[episodeIndex] ?? episodes[0];
+      return { ...track, post_url: ep.meta.post_url ?? "" };
+    });
 
     res.json({ tracks });
   } catch (err) {

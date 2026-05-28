@@ -34,7 +34,7 @@ export const GenerateMixtapeResponse = zod.object({
   "episode_title": zod.string(),
   "quote": zod.string().describe('Exact words from the transcript, 1-3 sentences'),
   "timestamp": zod.string().describe('Timestamp from the speaker line (HH:MM:SS format)'),
-  "youtube_url": zod.string().describe('YouTube URL from the episode frontmatter'),
+  "post_url": zod.string().describe('Link to the episode on Lenny\'s Newsletter'),
   "liner_note": zod.string().describe('One warm sentence explaining why this quote is on this person\'s mix')
 }))
 })

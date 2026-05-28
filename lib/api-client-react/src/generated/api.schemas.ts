@@ -24,8 +24,8 @@ export interface MixtapeTrack {
   quote: string;
   /** Timestamp from the speaker line (HH:MM:SS format) */
   timestamp: string;
-  /** YouTube URL from the episode frontmatter */
-  youtube_url: string;
+  /** Link to the episode on Lenny's Newsletter */
+  post_url: string;
   /** One warm sentence explaining why this quote is on this person's mix */
   liner_note: string;
 }
