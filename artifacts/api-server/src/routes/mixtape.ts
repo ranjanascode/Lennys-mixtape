@@ -49,6 +49,27 @@ function parseFrontmatterUrl(transcript: string): string {
   return line ? line[1].trim() : "";
 }
 
+function sampleTranscript(transcript: string, maxChars = 4000): string {
+  if (transcript.length <= maxChars) return transcript;
+
+  // Always preserve the YAML frontmatter
+  const fmEnd = transcript.indexOf("\n---", 4);
+  const frontmatter = fmEnd > -1 ? transcript.slice(0, fmEnd + 4) : "";
+  const body = fmEnd > -1 ? transcript.slice(fmEnd + 4) : transcript;
+
+  const available = maxChars - frontmatter.length;
+  if (body.length <= available) return transcript;
+
+  const chunk = Math.floor(available / 3);
+  const mid = Math.floor(body.length / 2);
+
+  const part1 = body.slice(0, chunk);
+  const part2 = body.slice(mid - Math.floor(chunk / 2), mid + Math.floor(chunk / 2));
+  const part3 = body.slice(-chunk);
+
+  return frontmatter + "\n" + part1 + "\n\n[…excerpt…]\n\n" + part2 + "\n\n[…excerpt…]\n\n" + part3;
+}
+
 interface RoutedEpisode {
   filename: string;
   reason: string;
@@ -118,7 +139,7 @@ async function curateQuotes(
   const transcriptBlock = episodes
     .map(
       (ep, i) =>
-        `=== EPISODE ${i + 1}: ${ep.meta.title} (guest: ${ep.meta.guest}) ===\nTrack number: ${i + 1}\nReason selected: ${ep.reason}\n\n${ep.transcript}`,
+        `=== EPISODE ${i + 1}: ${ep.meta.title} (guest: ${ep.meta.guest}) ===\nTrack number: ${i + 1}\nReason selected: ${ep.reason}\n\n${sampleTranscript(ep.transcript)}`,
     )
     .join("\n\n");
 
