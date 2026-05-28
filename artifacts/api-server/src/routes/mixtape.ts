@@ -42,6 +42,13 @@ function loadTranscript(filename: string): string {
   return fs.readFileSync(fullPath, "utf-8");
 }
 
+function parseFrontmatterUrl(transcript: string): string {
+  const block = transcript.match(/^---\n([\s\S]*?)\n---/);
+  if (!block) return "";
+  const line = block[1].match(/^youtube_url:\s*"?([^"\n]+)"?\s*$/m);
+  return line ? line[1].trim() : "";
+}
+
 interface RoutedEpisode {
   filename: string;
   reason: string;
@@ -186,7 +193,8 @@ router.post("/mixtape", async (req, res) => {
       .map((r) => {
         const transcript = loadTranscript(r.filename);
         const meta = index.podcasts.find((p) => p.filename === r.filename)!;
-        return { filename: r.filename, reason: r.reason, transcript, meta };
+        const episodeUrl = meta.post_url || parseFrontmatterUrl(transcript);
+        return { filename: r.filename, reason: r.reason, transcript, meta, episodeUrl };
       });
 
     if (episodes.length === 0) {
@@ -199,7 +207,7 @@ router.post("/mixtape", async (req, res) => {
     const tracks = rawTracks.map((track) => {
       const episodeIndex = track.track_number - 1;
       const ep = episodes[episodeIndex] ?? episodes[0];
-      return { ...track, post_url: ep.meta.post_url ?? "" };
+      return { ...track, post_url: ep.episodeUrl };
     });
 
     res.json({ tracks });

@@ -176,15 +176,17 @@ function TrackCard({ track, index }: { track: MixtapeTrack; index: number }) {
         {track.liner_note}
       </div>
 
-      <a
-        href={track.post_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary-foreground hover:bg-primary px-3 py-1.5 rounded-full border border-primary/30 transition-colors w-fit"
-      >
-        <PlayCircle className="w-4 h-4" />
-        Listen to the episode
-      </a>
+      {track.post_url && (
+        <a
+          href={track.post_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary-foreground hover:bg-primary px-3 py-1.5 rounded-full border border-primary/30 transition-colors w-fit"
+        >
+          <PlayCircle className="w-4 h-4" />
+          Listen to the episode
+        </a>
+      )}
     </motion.div>
   );
 }
