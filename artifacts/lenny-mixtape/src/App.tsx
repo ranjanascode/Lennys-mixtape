@@ -6,10 +6,109 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useGenerateMixtape } from "@workspace/api-client-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PlayCircle, RefreshCcw, Disc3 } from "lucide-react";
+import { PlayCircle, RefreshCcw } from "lucide-react";
 import type { MixtapeTrack } from "@workspace/api-client-react";
 
 const queryClient = new QueryClient();
+
+function CassetteIllustration() {
+  return (
+    <svg width="280" height="172" viewBox="0 0 280 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Drop shadow */}
+      <rect x="6" y="9" width="274" height="158" rx="14" fill="#080400" opacity="0.55" />
+
+      {/* Body */}
+      <rect x="3" y="3" width="274" height="158" rx="14" fill="#1c1108" stroke="#c8905e" strokeWidth="2" strokeLinejoin="round" />
+
+      {/* Subtle top-edge highlight */}
+      <rect x="5" y="5" width="270" height="6" rx="5" fill="#ffffff" opacity="0.04" />
+
+      {/* Label area */}
+      <rect x="16" y="14" width="248" height="62" rx="5" fill="#ede2c4" stroke="#b07840" strokeWidth="1.5" />
+
+      {/* Inner label border */}
+      <rect x="20" y="18" width="240" height="54" rx="3" fill="none" stroke="#b07840" strokeWidth="0.6" opacity="0.45" />
+
+      {/* Faint label ruled lines */}
+      <line x1="24" y1="37" x2="256" y2="37" stroke="#8b5e28" strokeWidth="0.5" opacity="0.3" />
+      <line x1="24" y1="52" x2="256" y2="52" stroke="#8b5e28" strokeWidth="0.5" opacity="0.3" />
+
+      {/* VOL. 01 label text */}
+      <text
+        x="140"
+        y="51"
+        textAnchor="middle"
+        fontSize="22"
+        fontFamily="'Caveat', cursive"
+        fontWeight="700"
+        fill="#3d1f00"
+        letterSpacing="2"
+      >
+        VOL. 01
+      </text>
+
+      {/* Small decorative side marks on label */}
+      <line x1="24" y1="44" x2="30" y2="44" stroke="#b07840" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+      <line x1="250" y1="44" x2="256" y2="44" stroke="#b07840" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+
+      {/* Corner screw holes — top */}
+      <circle cx="22" cy="22" r="5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.2" />
+      <line x1="19.5" y1="22" x2="24.5" y2="22" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+      <line x1="22" y1="19.5" x2="22" y2="24.5" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+
+      <circle cx="258" cy="22" r="5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.2" />
+      <line x1="255.5" y1="22" x2="260.5" y2="22" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+      <line x1="258" y1="19.5" x2="258" y2="24.5" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+
+      {/* Corner screw holes — bottom */}
+      <circle cx="22" cy="145" r="5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.2" />
+      <line x1="19.5" y1="145" x2="24.5" y2="145" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+      <line x1="22" y1="142.5" x2="22" y2="147.5" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+
+      <circle cx="258" cy="145" r="5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.2" />
+      <line x1="255.5" y1="145" x2="260.5" y2="145" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+      <line x1="258" y1="142.5" x2="258" y2="147.5" stroke="#c8905e" strokeWidth="0.8" strokeLinecap="round" />
+
+      {/* ── Left reel ── */}
+      {/* Outer ring */}
+      <circle cx="82" cy="112" r="32" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.5" />
+      {/* Tape wound around reel */}
+      <circle cx="82" cy="112" r="25" fill="none" stroke="#6b4a28" strokeWidth="4" opacity="0.5" />
+      <circle cx="82" cy="112" r="19" fill="none" stroke="#6b4a28" strokeWidth="3" opacity="0.35" />
+      {/* Hub */}
+      <circle cx="82" cy="112" r="11" fill="#1c1108" stroke="#c8905e" strokeWidth="1.3" />
+      {/* Spokes — 3 at 120° (270°, 30°, 150°) */}
+      <line x1="82" y1="101" x2="82" y2="85" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="90.5" y1="117" x2="103.9" y2="124.8" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="73.5" y1="117" x2="60.1" y2="124.8" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Hub center dot */}
+      <circle cx="82" cy="112" r="3" fill="#c8905e" opacity="0.7" />
+
+      {/* ── Right reel ── */}
+      <circle cx="198" cy="112" r="32" fill="#0e0a04" stroke="#c8905e" strokeWidth="1.5" />
+      <circle cx="198" cy="112" r="25" fill="none" stroke="#6b4a28" strokeWidth="4" opacity="0.5" />
+      <circle cx="198" cy="112" r="19" fill="none" stroke="#6b4a28" strokeWidth="3" opacity="0.35" />
+      <circle cx="198" cy="112" r="11" fill="#1c1108" stroke="#c8905e" strokeWidth="1.3" />
+      <line x1="198" y1="101" x2="198" y2="85" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="206.5" y1="117" x2="219.9" y2="124.8" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="189.5" y1="117" x2="176.1" y2="124.8" stroke="#c8905e" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="198" cy="112" r="3" fill="#c8905e" opacity="0.7" />
+
+      {/* Tape guide window (bottom center) */}
+      <rect x="114" y="140" width="52" height="16" rx="3" fill="#0a0704" stroke="#c8905e" strokeWidth="1.2" />
+      {/* Tape path lines inside window */}
+      <line x1="120" y1="145" x2="160" y2="145" stroke="#6b4a28" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+      <line x1="120" y1="150" x2="160" y2="150" stroke="#6b4a28" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+
+      {/* Guide pins on either side of tape window */}
+      <circle cx="110" cy="148" r="3.5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1" />
+      <circle cx="170" cy="148" r="3.5" fill="#0e0a04" stroke="#c8905e" strokeWidth="1" />
+
+      {/* Center spindle notch */}
+      <circle cx="140" cy="148" r="4" fill="#0e0a04" stroke="#c8905e" strokeWidth="1" />
+    </svg>
+  );
+}
 
 function CassetteWinding() {
   return (
@@ -145,9 +244,8 @@ function MixtapeApp() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16 mt-8"
         >
-          <div className="inline-flex items-center gap-3 text-primary/80 mb-4">
-            <Disc3 className="w-5 h-5 animate-[spin_4s_linear_infinite]" />
-            <span className="uppercase tracking-[0.2em] text-xs font-semibold">Volume 01</span>
+          <div className="flex justify-center mb-6">
+            <CassetteIllustration />
           </div>
           <h1 className="font-serif text-6xl sm:text-7xl mb-4 text-foreground tracking-tight leading-none text-shadow-sm">
             Lenny Mixtape
